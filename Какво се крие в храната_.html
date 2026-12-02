@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Какво се крие в храната?</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdeec9;--card:#fff8e6;--ink:#2b1d0e;--mute:#6b5a43;--or:#f0a431;--orD:#a85f00;--gr:#4f8a2e;--rd:#c93b2b;--ln:#e8cf98;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1608;--card:#2a200e;--ink:#fbeccb;--mute:#c4b08a;--or:#f0a431;--orD:#f5b856;--gr:#8cc566;--rd:#ff7b68;--ln:#4a3a1a}}
+:root[data-theme="dark"]{--bg:#1d1608;--card:#2a200e;--ink:#fbeccb;--mute:#c4b08a;--or:#f0a431;--orD:#f5b856;--gr:#8cc566;--rd:#ff7b68;--ln:#4a3a1a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'PT Sans',sans-serif}
+h1,h2,h3{font-family:Montserrat,sans-serif;line-height:1.15;margin:0 0 .5em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--or);display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:20px;white-space:nowrap;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--or);color:#2b1d0e;outline:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{border-left:22px solid var(--or);padding:70px 0 60px}
+header .wrap{padding-left:28px}
+h1{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;letter-spacing:-.02em}
+header p{max-width:34em;color:var(--mute);font-size:1.15em}
+.tag{display:inline-block;background:var(--or);color:#2b1d0e;font-weight:700;padding:4px 14px;border-radius:4px 14px 14px 4px;margin-bottom:18px}
+section{padding:56px 0;border-top:1px solid var(--ln)}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);font-weight:800}
+h2::before{content:"";display:inline-block;width:38px;height:22px;background:var(--or);clip-path:polygon(0 0,75% 0,100% 50%,75% 100%,0 100%);margin-right:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:20px 0}
+.c{background:var(--card);border:1px solid var(--ln);border-left:6px solid var(--or);padding:16px 20px;border-radius:6px}
+.c h3{font-size:1.05rem;margin-bottom:.3em}.c p{margin:0}
+.big{font-family:Montserrat;font-weight:800;font-size:2.6rem;color:var(--orD);line-height:1}
+.foods{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}
+.foods li{background:var(--card);border:1px solid var(--ln);padding:4px 14px;border-radius:20px}
+.note{background:var(--card);border:2px dashed var(--or);padding:14px 20px;border-radius:8px;margin:20px 0}
+.good{color:var(--gr)}.bad{color:var(--rd)}
+.xray{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+button{font:700 16px 'PT Sans',sans-serif;cursor:pointer;color:var(--ink)}
+.tabs button{padding:8px 20px;border:2px solid var(--or);background:none;border-radius:20px}
+.tabs button[aria-pressed=true]{background:var(--or);color:#2b1d0e}
+.stack{display:flex;flex-direction:column;gap:6px}
+.layer{border:2px solid var(--ln);background:var(--card);padding:10px 16px;border-radius:30px;text-align:left;display:flex;gap:12px;align-items:center;transition:transform .15s,border-color .15s}
+.layer:hover,.layer:focus-visible,.layer[aria-pressed=true]{border-color:var(--or);transform:translateX(8px);outline:none}
+.layer span{font-size:1.6rem}
+#out{background:var(--card);border:2px solid var(--or);border-radius:10px;padding:20px;min-height:200px}
+#out h3{margin-bottom:.4em}
+.pill{display:inline-block;padding:2px 12px;margin:2px 4px 2px 0;border-radius:14px;font-weight:700;font-size:15px;background:var(--or);color:#2b1d0e}
+.q{margin:20px 0}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.q button{text-align:left;padding:10px 16px;background:var(--card);border:2px solid var(--ln);border-radius:8px}
+.q button:hover:not(:disabled),.q button:focus-visible{border-color:var(--or);outline:none}
+.q button.ok{border-color:var(--gr);background:color-mix(in srgb,var(--gr) 25%,var(--card))}
+.q button.no{border-color:var(--rd);background:color-mix(in srgb,var(--rd) 25%,var(--card))}
+#score{font:800 1.4rem Montserrat;color:var(--orD)}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:16px 0}.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.prods button{padding:8px;background:var(--card);border:2px solid var(--ln);border-radius:8px}.prods button[aria-pressed=true]{border-color:var(--or)}.prods button:focus-visible{outline:2px solid var(--or)}.dishbox{text-align:center}#dish,.dish{width:160px;height:160px;border-radius:50%;border:6px solid var(--ln);margin:0 auto 12px;display:grid;place-items:center;font-size:3.4rem;background:#f3e3b3;transition:background 1.2s}.go{padding:8px 20px;background:var(--or);color:#2b1d0e;border:0;border-radius:20px;margin:4px 0}.go:disabled{opacity:.5;cursor:default}.go:focus-visible{outline:3px solid var(--ink)}.tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--ln);padding:6px 10px;text-align:left}th{background:var(--card)}.path{display:flex;gap:6px;flex-wrap:wrap}.stop{padding:8px 14px;border:2px solid var(--ln);background:var(--card);border-radius:20px}.stop[aria-pressed=true]{border-color:var(--or);background:var(--or);color:#2b1d0e}#dg{background:var(--card);border:2px solid var(--or);border-radius:10px;padding:20px;margin:16px 0}@media(max-width:700px){.lab{grid-template-columns:1fr}}
+footer{background:var(--or);color:#2b1d0e;padding:30px 0;text-align:center;font-weight:700}
+@media(max-width:700px){.xray{grid-template-columns:1fr}header{border-left-width:12px}header .wrap{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#intro">Основите</a><a href="#protein">Протеини</a><a href="#carbs">Въглехидрати</a><a href="#fats">Мазнини</a><a href="#xray">Рентген на храната</a><a href="#more">Още в чинията</a><a href="#lab">Опит с йод</a><a href="#digest">Храносмилане</a><a href="#facts">Факти</a><a href="#quiz">Тест</a>
+</nav>
+
+<header><div class="wrap">
+<span class="tag">Проект на биохимиците</span>
+<h1>Какво се крие в храната?</h1>
+<p>Всяка хапка е малка химична лаборатория. Хлябът, яйцето и бананът изглеждат просто, но вътре работят протеини, въглехидрати, мазнини, вода, витамини и още много молекули. Нека ги разгледаме отблизо.</p>
+</div></header>
+
+<section id="intro"><div class="wrap">
+<h2>Трите големи: макронутриенти</h2>
+<p>Протеините, въглехидратите и мазнините се наричат <b>макронутриенти</b>, защото организмът се нуждае от тях в големи количества. Те са и източникът на енергията ни, която се мери в килокалории (kcal).</p>
+<div class="grid">
+<div class="c"><div class="big">4</div><h3>kcal на 1 g протеин</h3><p>Основно строителен материал, а не гориво.</p></div>
+<div class="c"><div class="big">4</div><h3>kcal на 1 g въглехидрати</h3><p>Най-бързото и предпочитано гориво.</p></div>
+<div class="c"><div class="big">9</div><h3>kcal на 1 g мазнини</h3><p>Най-концентрираната енергия: повече от два пъти по-калорични.</p></div>
+</div>
+<div class="note"><b>Знаете ли?</b> Калориите в етикетите на храната се определят чрез енергията, която се отделя при пълното изгаряне на храната, или чрез тези стандартни стойности за всеки макронутриент.</div>
+</div></section>
+
+<section id="protein"><div class="wrap">
+<h2>Протеини</h2>
+<p>Протеините (белтъците) са дълги вериги от малки молекули, наречени <b>аминокиселини</b>. Съществуват 20 аминокиселини, от които 9 са <b>незаменими</b>: тялото не може да ги произведе само и трябва да ги получи от храната.</p>
+<div class="grid">
+<div class="c"><h3>Строеж</h3><p>Важен компонент на кожата, косата, ноктите, костите, кръвта и хрущяла.</p></div>
+<div class="c"><h3>Мускули</h3><p>Подпомагат възстановяването на мускулите и поддържането на мускулната сила.</p></div>
+<div class="c"><h3>Метаболизъм</h3><p>Регулират метаболитните функции и подпомагат цялостното производство на енергия.</p></div>
+<div class="c"><h3>Ензими и хормони</h3><p>Ензимите (като амилазата в слюнката) ускоряват химичните реакции, а хормони като инсулина също са протеини.</p></div>
+<div class="c"><h3>Защита</h3><p>Антителата, които ни пазят от болести, са протеини.</p></div>
+<div class="c"><h3>Транспорт</h3><p>Хемоглобинът пренася кислорода в кръвта ни.</p></div>
+</div>
+<h3>Храни, богати на протеин</h3>
+<ul class="foods"><li>🥩 месо</li><li>🥚 яйца</li><li>🍗 пилешко</li><li>🐟 риба</li><li>🥜 фъстъци</li><li>🌰 бадеми</li><li>🫘 леща</li><li>🌾 овес</li><li>🧀 сирене</li></ul>
+<div class="note"><b>Забавно:</b> Когато пържим яйце, белтъкът се променя от прозрачен в бял. Това е <b>денатурация</b>: топлината разгъва протеиновите вериги и те се свързват по нов начин. Процесът не може да се обърне.</div>
+</div></section>
+
+<section id="carbs"><div class="wrap">
+<h2>Въглехидрати</h2>
+<div class="grid">
+<div class="c"><h3>Енергийна функция</h3><p>Въглехидратите са основният и предпочитан доставчик на енергия за човешкия организъм. Мозъкът ни използва основно глюкоза.</p></div>
+<div class="c"><h3>Резервна функция</h3><p>Изпълнява се от <b>гликогена</b>. Висшите животни използват глюкозата като енергиен източник, а гликогена като резервна храна. Той се складира в черния дроб и мускулите.</p></div>
+<div class="c"><h3>Опорно-структурна функция</h3><p>Въглехидратите участват в изграждането на почти всички клетки. Целулозата например е градивният материал на растителните клетъчни стени.</p></div>
+</div>
+<h3>Прости и сложни</h3>
+<p><b>Простите</b> (глюкоза, фруктоза, захароза) се усвояват бързо и вдигат рязко кръвната захар. Намираме ги в сладкишите, плодовете и меда. <b>Сложните</b> (нишесте, фибри) са дълги вериги от захари, които се разграждат бавно и дават енергия за по-дълго. Намираме ги в пълнозърнестите храни, бобовите и зеленчуците.</p>
+<h3>Храни, богати на въглехидрати</h3>
+<ul class="foods"><li>🫘 боб, нахут, леща</li><li>🥛 мляко и кисело мляко</li><li>🍎 ябълки, сливи, ягоди, праскови</li><li>🥦 грах, моркови, броколи, чушки</li><li>🥜 орехи, бадеми, лешници</li><li>🍝 пълнозърнести спагети и паста</li><li>🍫 натурален шоколад и какао</li><li>🍚 кафяв ориз, киноа, спелта, соя</li></ul>
+<div class="note"><b>Опитайте:</b> Дъвчете парче хляб около минута. Ще усетите, че става сладък. Ензимът амилаза в слюнката разгражда нишестето до малки захари.</div>
+</div></section>
+
+<section id="fats"><div class="wrap">
+<h2>Мазнини</h2>
+<div class="grid">
+<div class="c"><h3>Резерв и топлина</h3><p>Те са резервен енергиен източник и предпазват от загуба на вътрешна топлина.</p></div>
+<div class="c"><h3>Хормони и обмяна</h3><p>От тях зависи синтезирането на някои хормони и редица обменни процеси.</p></div>
+<div class="c"><h3>Нерви и мозък</h3><p>Подпомагат функциите на нервната система и мозъка. Около 60% от сухото тегло на мозъка е мазнина.</p></div>
+<div class="c"><h3>Температура</h3><p>Играят роля и в поддържането на нужната телесна температура.</p></div>
+<div class="c"><h3>Витамини</h3><p>Витамините A, D, E и K са мастноразтворими: без мазнини тялото ги усвоява зле.</p></div>
+</div>
+<h3>Добри и лоши мазнини</h3>
+<div class="grid">
+<div class="c" style="border-left-color:var(--rd)"><h3 class="bad">✕ Наситени и трансмазнини</h3><p>Масло, бекон, кроасани, понички, пържени картофи, пуканки с масло. В излишък повишават „лошия“ холестерол и натоварват сърцето. Трансмазнините са най-вредни.</p></div>
+<div class="c" style="border-left-color:var(--gr)"><h3 class="good">✓ Мононенаситени и полиненаситени</h3><p>Зехтин, авокадо, сьомга, ядки и семена. Те съдържат омега-3 и омега-6 киселини, полезни за сърцето и мозъка.</p></div>
+</div>
+</div></section>
+
+<section id="xray"><div class="wrap">
+<h2>Рентген на храната</h2>
+<p>Погледнете как изглеждат ястията на молекулно ниво. Изберете ястие и докоснете всеки слой, за да видите какво се крие в него.</p>
+<div class="tabs"><button id="t0" aria-pressed="true">🍔 Бургер</button><button id="t1" aria-pressed="false">🍣 Суши</button></div>
+<div class="xray"><div class="stack" id="stack"></div>
+<div id="out" aria-live="polite"><h3>Изберете слой</h3><p>Тук ще видите съставките му.</p></div></div>
+</div></section>
+
+<section id="more"><div class="wrap">
+<h2>Още в чинията</h2>
+<p>Освен трите големи, храната съдържа и други важни вещества.</p>
+<div class="grid">
+<div class="c"><h3>💧 Вода</h3><p>Тялото на възрастния човек е около 60% вода. Тя е средата, в която протичат почти всички реакции. Краставицата е около 95% вода.</p></div>
+<div class="c"><h3>🌿 Фибри</h3><p>Сложни въглехидрати, които не се смилат, но хранят полезните ни чревни бактерии и подпомагат храносмилането. Има ги в зеленчуци, плодове и пълнозърнести храни.</p></div>
+<div class="c"><h3>🍊 Витамини</h3><p>Органични вещества в микроколичества. Витамин C е във цитрусите и чушките, витамин A в морковите, а витамин D се образува в кожата на слънце.</p></div>
+<div class="c"><h3>🧂 Минерали</h3><p>Калцият укрепва костите, желязото пренася кислород, йодът (например от водораслите нори в сушито) е нужен на щитовидната жлеза.</p></div>
+<div class="c"><h3>🌾 Глутен</h3><p>Протеин в пшеницата, ечемика и ръжта. Той прави тестото еластично. Хората с цьолиакия не го понасят.</p></div>
+<div class="c"><h3>⚠️ Нитрати и пестициди</h3><p>Нитратите се натрупват в растенията от торовете, а остатъци от пестициди може да има по повърхността. Измивайте зеленчуците добре и купувайте от проверени места.</p></div>
+</div>
+<div class="note"><b>Как да четем етикета?</b> Съставките се изреждат от най-голямото към най-малкото количество. Погледнете таблицата „Хранителна стойност“ и сравнете протеини, въглехидрати (от които захари) и мазнини (от които наситени) на 100 g.</div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+<h2>Опит: йодна проба за скорбяла</h2>
+<p>Учениците изследват различни хранителни продукти и доказват наличието на скорбяла чрез йодна проба. Йодният разтвор (на Люголов) е кафяво-жълт, но при допир със скорбяла става тъмносин или почти черен.</p>
+<div class="grid">
+<div class="c"><h3>Какво ни трябва</h3><p>Чинийки или епруветки, пипета, йоден разтвор (тинктура, разредена с вода до цвят на слаб чай), продукти, нож и вода.</p></div>
+<div class="c"><h3>Как се прави</h3><p>1) Нарежете или натрошете продукта в чинийка. 2) Капнете 1–2 капки йод. 3) Наблюдавайте цвета около 30 секунди. 4) Запишете резултата. Течните продукти се изследват в епруветка.</p></div>
+<div class="c"><h3>Как четем резултата</h3><p>Тъмносин или черен цвят означава положителна проба: има скорбяла. Кафяво-жълт цвят (цветът на самия йод) означава, че скорбяла няма. Йодът се вмъква във винтовидната верига на амилозата и образува синьо-черен комплекс.</p></div>
+</div>
+<div class="note" style="border-color:var(--rd)"><b>Безопасност:</b> йодът оцветява дрехи и кожа и не бива да се опитва или поглъща. Работете с престилка и ръкавици, под надзора на учител. Изследваните продукти не се ядат.</div>
+<h3>Виртуална лаборатория</h3>
+<p>Изберете продукт, после капнете йод.</p>
+<div class="lab"><div class="prods" id="prods"></div>
+<div class="dishbox"><div id="dish"></div><button class="go" id="drop">💧 Капни йод</button><p id="lres" aria-live="polite">Изберете продукт.</p></div></div>
+<div class="tw"><table><thead><tr><th>Продукт</th><th>Цвят</th><th>Скорбяла</th></tr></thead><tbody id="tb"></tbody></table></div>
+<button class="go" id="clr">Изчисти таблицата</button>
+<h3>Слюнка срещу скорбяла</h3>
+<p>Ако смесим разтвор на скорбяла с малко слюнка и го оставим за няколко минути, ензимът амилаза я разгражда. Сравнете пробите.</p>
+<div class="tabs"><button id="s0" aria-pressed="true">Преди слюнката</button><button id="s1" aria-pressed="false">След слюнката</button></div>
+<div class="dishbox"><div class="dish" id="sd">🧪</div><p id="sm" aria-live="polite"></p></div>
+</div></section>
+
+<section id="digest"><div class="wrap">
+<h2>Пътешествие на хапката</h2>
+<p>Храносмилането е верига от химични реакции. Ензимите са протеини, които ускоряват разграждането на големите молекули до достатъчно малки, за да преминат в кръвта. Следвайте хапката от устата до края.</p>
+<div class="path" id="path"></div>
+<div id="dg" aria-live="polite"></div>
+<button class="go" id="pv">Назад</button> <button class="go" id="nx">Напред</button>
+<h3>Кое вещество към какво се разгражда</h3>
+<div class="tw"><table><thead><tr><th>Вещество</th><th>Ензим</th><th>Краен продукт</th></tr></thead><tbody>
+<tr><td>Скорбяла</td><td>амилаза, малтаза</td><td>глюкоза</td></tr>
+<tr><td>Захароза</td><td>захараза</td><td>глюкоза и фруктоза</td></tr>
+<tr><td>Лактоза</td><td>лактаза</td><td>глюкоза и галактоза</td></tr>
+<tr><td>Протеини</td><td>пепсин, трипсин, пептидази</td><td>аминокиселини</td></tr>
+<tr><td>Мазнини</td><td>липаза (с помощта на жлъчка)</td><td>мастни киселини и глицерол</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="c"><h3>🥛 Непоносимост към лактоза</h3><p>При малко лактаза млечната захар стига до дебелото черво и причинява подуване.</p></div>
+<div class="c"><h3>🍍 Ананас и папая</h3><p>Съдържат растителни ензими (бромелаин и папаин), които разграждат протеини. Затова пресният ананас не позволява на желатина да се стегне, а консервираният не пречи.</p></div>
+<div class="c"><h3>📏 Дълъг път</h3><p>Тънкото черво е дълго няколко метра, за да има време и повърхност за усвояване.</p></div>
+</div>
+</div></section>
+
+<section id="facts"><div class="wrap">
+<h2>Интересни факти</h2>
+<div class="grid">
+<div class="c"><h3>🍯 Медът не се разваля</h3><p>Почти няма вода и има много захари, затова бактериите не оцеляват в него. В египетски гробници са намирани още годен за ядене мед.</p></div>
+<div class="c"><h3>🍞 Ароматът на хляба</h3><p>Златистата коричка идва от реакцията на Майар между аминокиселини и захари при висока температура. Същото прави пържената пържола вкусна.</p></div>
+<div class="c"><h3>🍌 Бананите са слабо радиоактивни</h3><p>Съдържат калий-40, но количеството е напълно безопасно.</p></div>
+<div class="c"><h3>🌶️ Лютивото не е вкус</h3><p>Капсаицинът в чушките задейства рецепторите за болка и топлина, затова лютото „пари“.</p></div>
+<div class="c"><h3>🧠 Мозъкът е лаком</h3><p>Тежи около 2% от тялото ни, но изразходва около 20% от енергията ни.</p></div>
+<div class="c"><h3>🍋 Лимонът и желязото</h3><p>Витамин C подобрява усвояването на желязо от растителни храни. Затова лимон към леща е добра идея.</p></div>
+</div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+<h2>Проверете се</h2>
+<div id="qz"></div>
+<p id="score"></p>
+</div></section>
+
+<footer>Какво се крие в храната? Проект по биохимия: хранителни вещества, йодна проба и храносмилателни ензими</footer>
+
+<script>
+var D=[
+[["🍞","Горна питка","Въглехидрати, глутен","Питката е от брашно, затова е богата на нишесте (сложен въглехидрат). Съдържа и глутен, протеина на пшеницата."],
+["🥬","Маруля","Фибри, нитрати","Листата са почти изцяло вода и фибри. Нитратите идват от торовете и от почвата."],
+["🍅","Домат","Фибри, нитрати, пестициди","Доматът има фибри и витамин C. Върху кожата може да има остатъци от пестициди, затова го мийте."],
+["🧀","Сирене","Мазнини, протеини","Сиренето съдържа млечна мазнина и казеин, основния млечен протеин. Има и много калций."],
+["🥩","Кюфте","Протеини, мазнини","Месото е богато на протеини и желязо. Мазнината му дава сочност и калории."],
+["🍞","Долна питка","Въглехидрати, глутен","Също като горната: нишесте, глутен и малко захари."]],
+[["🌑","Нори (водорасли)","Протеин","Сушените водорасли съдържат растителен протеин, а също и йод и минерали."],
+["🍚","Ориз","Въглехидрати","Оризът е почти чисто нишесте: бърз източник на глюкоза."],
+["🥒","Краставица","Вода, нитрати","Около 95% вода. Нитратите са естествено присъстващи в зеленчуците."],
+["🦐","Скарида","Протеин","Скаридите са постно, богато на протеини месо."],
+["🔴","Червен хайвер","Протеин, мазнини","Хайверът е богат на протеини и на полезни омега-3 мазнини."]]];
+var cur=0,st=document.getElementById('stack'),out=document.getElementById('out');
+function show(i){
+ var d=D[cur][i];
+ [].forEach.call(st.children,function(b,j){b.setAttribute('aria-pressed',j==i)});
+ out.innerHTML='<h3>'+d[0]+' '+d[1]+'</h3>'+d[2].split(', ').map(function(x){return '<span class="pill">'+x+'</span>'}).join('')+'<p>'+d[3]+'</p>';
+}
+function build(){
+ st.innerHTML='';
+ D[cur].forEach(function(d,i){var b=document.createElement('button');b.className='layer';b.setAttribute('aria-pressed','false');b.innerHTML='<span>'+d[0]+'</span>'+d[1];b.onclick=function(){show(i)};st.appendChild(b)});
+ out.innerHTML='<h3>Изберете слой</h3><p>Тук ще видите съставките му.</p>';
+}
+[0,1].forEach(function(n){document.getElementById('t'+n).onclick=function(){cur=n;document.getElementById('t0').setAttribute('aria-pressed',n==0);document.getElementById('t1').setAttribute('aria-pressed',n==1);build()}});
+build();
+var P=[["🥔","Картоф",1,"Картофът складира енергията си като нишесте."],["🍞","Хляб",1,"Брашното в хляба е почти чисто нишесте."],["🍚","Ориз",1,"Оризът е около 80% нишесте."],["🍝","Паста",1,"Пастата е от брашно, а то е богато на скорбяла."],["🌾","Брашно",1,"Брашното е мляно зърно, пълно със скорбяла."],["🥣","Овесени ядки",1,"Овесът е зърнена култура и съдържа много нишесте."],["🍌","Зелена банана",1,"Неузрялата банана е пълна със скорбяла."],["🍌","Зряла банана",0,"При зреенето ензими превръщат скорбялата в захари, затова зрялата банана е сладка и дава слаба или отрицателна проба."],["🥚","Яйчен белтък",0,"Белтъкът е почти само протеин и вода."],["🥩","Месо",0,"Месото е протеин и мазнина, без скорбяла."],["🫒","Олио",0,"Олиото е чиста мазнина."],["🍬","Захар",0,"Захарта е малка молекула, а не скорбяла."]];
+var sel=-1,done=[],pr=document.getElementById('prods'),dish=document.getElementById('dish'),lres=document.getElementById('lres'),tb=document.getElementById('tb'),drop=document.getElementById('drop');
+P.forEach(function(p,i){var b=document.createElement('button');b.setAttribute('aria-pressed','false');b.textContent=p[0]+' '+p[1];b.onclick=function(){sel=i;[].forEach.call(pr.children,function(x,j){x.setAttribute('aria-pressed',j==i)});dish.style.background='#f3e3b3';dish.textContent=p[0];drop.disabled=false;lres.textContent=p[1]+': капнете йод и наблюдавайте.'};pr.appendChild(b)});
+drop.disabled=true;
+drop.onclick=function(){if(sel<0)return;var p=P[sel];dish.style.background=p[2]?'#1b1445':'#b8741a';lres.textContent=(p[2]?'Тъмносин цвят: има скорбяла. ':'Кафяво-жълт цвят: няма скорбяла. ')+p[3];if(done.indexOf(sel)<0)done.push(sel);draw()};
+function draw(){tb.innerHTML=done.map(function(i){var p=P[i];return '<tr><td>'+p[0]+' '+p[1]+'</td><td>'+(p[2]?'тъмносин':'кафяво-жълт')+'</td><td>'+(p[2]?'да':'не')+'</td></tr>'}).join('')}
+document.getElementById('clr').onclick=function(){done=[];draw()};
+var sd=document.getElementById('sd'),sm=document.getElementById('sm');
+function sal(n){sd.style.background=n?'#a99bc0':'#1b1445';sm.textContent=n?'След няколко минути амилазата в слюнката разгражда скорбялата, затова пробата е слаба или отрицателна.':'Преди слюнката скорбялата дава тъмносиня проба.';document.getElementById('s0').setAttribute('aria-pressed',!n);document.getElementById('s1').setAttribute('aria-pressed',n==1)}
+document.getElementById('s0').onclick=function(){sal(0)};document.getElementById('s1').onclick=function(){sal(1)};sal(0);
+var S=[["👄","Уста",["Слюнчена амилаза"],"скорбяла","малтоза (малки захари)","Зъбите и езикът раздробяват храната механично. pH е около 6,5–7."],["🍲","Стомах",["Пепсин","Солна киселина"],"протеини","пептиди (къси вериги)","Киселината (pH около 1,5–2) разгъва протеините и убива много бактерии. Хапката става каша, наречена химус."],["🧪","Тънко черво: начало",["Амилаза","Трипсин","Химотрипсин","Липаза","Жлъчка"],"скорбяла, протеини и мазнини","малтоза, пептиди, мастни киселини и глицерол","Жлъчката не е ензим: тя емулгира мазнините на ситни капчици, за да работи липазата. Прави се в черния дроб и се съхранява в жлъчния мехур."],["🌱","Тънко черво: край",["Малтаза","Захараза","Лактаза","Пептидази"],"дизахариди и пептиди","глюкоза, фруктоза, галактоза и аминокиселини","Въсинките по стената всмукват малките молекули в кръвта и лимфата."],["💧","Дебело черво",["Полезни бактерии"],"част от фибрите (ферментация)","поглъщат се вода и минерали","Тук водата се връща в тялото. Храната пътува през храносмилателната система около 1–3 дни."]];
+var gi=0,dg=document.getElementById('dg'),pt=document.getElementById('path');
+S.forEach(function(s,i){var b=document.createElement('button');b.className='stop';b.setAttribute('aria-pressed','false');b.textContent=s[0]+' '+s[1];b.onclick=function(){go(i)};pt.appendChild(b)});
+function go(i){gi=Math.max(0,Math.min(S.length-1,i));var s=S[gi];[].forEach.call(pt.children,function(x,j){x.setAttribute('aria-pressed',j==gi)});dg.innerHTML='<h3>'+s[0]+' '+s[1]+'</h3>'+s[2].map(function(x){return '<span class="pill">'+x+'</span>'}).join('')+'<p><b>Разгражда:</b> '+s[3]+'</p><p><b>Краен продукт:</b> '+s[4]+'</p><p>'+s[5]+'</p>'}
+document.getElementById('pv').onclick=function(){go(gi-1)};document.getElementById('nx').onclick=function(){go(gi+1)};go(0);
+var Q=[
+["Кой макронутриент дава най-много енергия на грам?",["Протеини","Въглехидрати","Мазнини"],2],
+["В какво се складира резервната глюкоза в тялото ни?",["Гликоген","Целулоза","Холестерол"],0],
+["От какви малки молекули са изградени протеините?",["Захари","Аминокиселини","Мастни киселини"],1],
+["Коя от тези мазнини е „добра“?",["Трансмазнини","Масло от бекон","Зехтин"],2],
+["Какво се случва с белтъка на яйцето при пържене?",["Денатурация","Изпарява се","Превръща се във въглехидрат"],0],
+["Кой витамин е мастноразтворим?",["Витамин C","Витамин D","Витамин B12"],1],
+["Какъв цвят има йодната проба, когато има скорбяла?",["Тъмносин или черен","Зелен","Безцветен"],0],
+["Кой ензим започва разграждането на скорбялата още в устата?",["Пепсин","Амилаза","Липаза"],1],
+["Каква е ролята на жлъчката?",["Разгражда протеини","Емулгира мазнините","Разгражда скорбялата"],1],
+["До какво се разграждат протеините накрая?",["Аминокиселини","Глюкоза","Глицерол"],0]];
+var sc=0,ans=0,qz=document.getElementById('qz');
+Q.forEach(function(q,qi){
+ var d=document.createElement('div');d.className='q';
+ d.innerHTML='<b>'+(qi+1)+'. '+q[0]+'</b><div class="opts"></div>';
+ q[1].forEach(function(o,oi){
+  var b=document.createElement('button');b.textContent=o;
+  b.onclick=function(){
+   var bs=d.querySelectorAll('button');
+   bs.forEach(function(x){x.disabled=true});
+   bs[q[2]].classList.add('ok');
+   if(oi==q[2])sc++;else b.classList.add('no');
+   ans++;
+   if(ans==Q.length)document.getElementById('score').textContent='Резултат: '+sc+' от '+Q.length+(sc>=8?'. Браво, истински биохимик!':sc>=5?'. Добре, но можете и повече!':'. Прочетете отново и опитайте пак.');
+  };
+  d.querySelector('.opts').appendChild(b);
+ });
+ qz.appendChild(d);
+});
+</script>
+</body>
+</html>
